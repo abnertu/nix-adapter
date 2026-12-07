@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.1 (2026-12-07)
+
+### Fixes
+
+- **tests**: Pass the build on a loaded builder
+
 ## 0.10.0 (2026-11-27)
 
 ### Features
