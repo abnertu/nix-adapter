@@ -18,7 +18,7 @@ dependencies = [
 Source = "https://github.com/abnertu/nix-adapter"
 
 [tool.pyright]
-include = ["src", "scripts", "tests"]
+include = ["src", "scripts", "tests", "docs"]
 typeCheckingMode = "standard"
 # The library is strict; tests drive it through fakes and stay standard.
 strict = ["src", "scripts"]
@@ -40,6 +40,8 @@ ignore = ["E501"]
 [tool.ruff.lint.per-file-ignores]
 # Test names state the behavior they guard.
 "tests/**" = ["D"]
+# The README example stays as short as the README shows it.
+"docs/assets/demo/motd.py" = ["D"]
 
 [tool.ruff.lint.mccabe]
 max-complexity = 10
