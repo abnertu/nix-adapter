@@ -157,7 +157,9 @@ class ReleaseGateTests(unittest.TestCase):
     def route(self, path, *bodies):
         self.routes[path] = [{"body": copy.deepcopy(body)} for body in bodies]
 
-    def invoke(self, *, tag="v0.8.0", timeout="2", **environment):
+    # A passing gate returns as soon as its checks succeed; the deadline only
+    # allows a loaded builder. Blocked cases pass their own short timeout.
+    def invoke(self, *, tag="v0.8.0", timeout="30", **environment):
         (self.root / "routes.json").write_text(json.dumps(self.routes))
         return subprocess.run(
             [
@@ -176,7 +178,7 @@ class ReleaseGateTests(unittest.TestCase):
             env=self.env | environment,
             capture_output=True,
             text=True,
-            timeout=10,
+            timeout=60,
         )
 
     def assert_blocked(self, result):

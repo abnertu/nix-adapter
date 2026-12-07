@@ -2,13 +2,17 @@ import fcntl
 import os
 import pty
 import re
+import select
 import struct
 import subprocess
 import sys
+import time
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).parent
+# Builders run many derivations at once; Python's start alone can take seconds.
+PTY_DEADLINE = 30
 
 
 def _pipes(process):
@@ -47,16 +51,26 @@ class ProgressTests(unittest.TestCase):
         return master, process
 
     def _wait_pty(self, master, process):
-        code = process.wait(timeout=2)
+        """Read the terminal while the child runs, so a full PTY buffer cannot
+        block it. The deadline allows a loaded builder; a hung child fails."""
+        deadline = time.monotonic() + PTY_DEADLINE
         chunks = []
-        try:
-            while True:
+        while True:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                process.kill()
+                self.fail(f"the child did not finish within {PTY_DEADLINE} s")
+            ready, _, _ = select.select([master], [], [], remaining)
+            if not ready:
+                continue
+            try:
                 chunk = os.read(master, 65536)
-                if not chunk:
-                    break
-                chunks.append(chunk)
-        except OSError:
-            pass
+            except OSError:  # EIO: the child closed the terminal.
+                break
+            if not chunk:
+                break
+            chunks.append(chunk)
+        code = process.wait(timeout=max(deadline - time.monotonic(), 1))
         output = b"".join(chunks)
         os.close(master)
         stdin, stdout = _pipes(process)
