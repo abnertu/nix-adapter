@@ -74,6 +74,8 @@ nix-adapter is a generic Python and Nix library of reconciliation primitives.
   - Write instructions in the imperative and in the active voice.
   - Use one word for one meaning, and one meaning for one word.
   - An instruction has 20 words or fewer. A description has 25 words or fewer.
+- Keep the README example equal to `docs/assets/demo/motd.py`. The demo recorder rejects a difference.
+- Record the README GIF only with `docs/assets/demo/record.py`, from a pushed commit. Never run it automatically.
 - Review each sentence over these limits. Split it if it holds more than one instruction or fact. A list of items can stay in one sentence. Make a bullet list from more than five items.
 - Write a non-English doc in two passes:
   1. Write an English draft to these rules.
