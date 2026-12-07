@@ -34,13 +34,11 @@ from nix_adapter import AdapterContext, BaseAdapter, Change, run_adapter_cli
 
 
 class Motd(BaseAdapter[Mapping[str, object]]):
-    pending_template = "/var/lib/example/{action}.pending"
-
     def plan(self) -> list[Change]:
         return [self.plan_file("/etc/motd", str(self.desired["text"]))]
 
     def converge(self) -> None:
-        self.write("/etc/motd", str(self.desired["text"]), "motd")
+        self.files.write("/etc/motd", str(self.desired["text"]))
 
 
 def load(manifest: Mapping[str, object], context: AdapterContext) -> Motd:
