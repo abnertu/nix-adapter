@@ -6,8 +6,7 @@ Typed Python primitives for adapters that reconcile live host state with a manif
 
 ![Show the adapter and its manifest, plan one change, converge, then plan no change](docs/assets/demo.gif)
 
-Recorded at real speed as root in a disposable container. The adapter is the example below.
-See the [recording sources](docs/assets/demo/README.md).
+The adapter is the example below.
 
 ## What it does
 
@@ -92,7 +91,6 @@ The phases are `preflight`, `plan` and `converge`. An adapter can add `purge` (t
 | --- | --- |
 | [API](docs/api.md) | The modules, the errors, the subordinate ID helpers, adapter tests and the ownership boundary |
 | [Releases](docs/releases.md) | The validation gate of the release workflow |
-| [Demo recording](docs/assets/demo/README.md) | The recorder of the README GIF and its gates |
 
 ## License
 
